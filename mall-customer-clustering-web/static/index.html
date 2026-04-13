@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mall Customer Segments</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <h1>Customer Segments Insight</h1>
+            <p>AI-Powered Market Clustering Dashboard</p>
+        </header>
+
+        <!-- Configuration Panel -->
+        <section class="glass-panel controls">
+            <form id="clusterForm">
+                <div class="control-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm" name="algorithm">
+                        <option value="kmeans">K-Means</option>
+                        <option value="gmm">Gaussian Mixture (GMM)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="n_clusters">Clusters (k)</label>
+                    <input type="number" id="n_clusters" name="n_clusters" value="5" min="2" max="10">
+                </div>
+                <div class="control-group">
+                    <label for="file">Custom Dataset (required)</label>
+                    <input type="file" id="file" name="file" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn-primary">Generate Clusters</button>
+            </form>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing Customers...</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboard" class="hidden">
+            <div class="top-metrics">
+                <div class="metric-card glass-panel">
+                    <h3 id="silhouette_score">0</h3>
+                    <p>Silhouette Score</p>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h3 id="total_customers">0</h3>
+                    <p>Total Customers Evaluated</p>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-container glass-panel">
+                <h2>Income vs. Spending Segments</h2>
+                <canvas id="clusterChart"></canvas>
+            </div>
+
+            <!-- Personas Section -->
+            <h2 class="personas-title">Customer Personas</h2>
+            <div class="personas-grid" id="personasContainer">
+                <!-- Javascript will populate personas here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

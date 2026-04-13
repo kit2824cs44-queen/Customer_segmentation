@@ -1,0 +1,10 @@
+{
+  "name": "mall-customer-clustering-web",
+  "version": "1.0.0",
+  "description": "Mall Customer Clustering Flask App",
+  "scripts": {
+    "dev": "cd mall-customer-clustering-web && python app.py"
+  },
+  "author": "",
+  "license": "ISC"
+}
